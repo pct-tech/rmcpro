@@ -120,26 +120,22 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       {
         id: 'gain_muscle',
-        label: '💪 Ganhar massa muscular',
-        emoji: '💪',
+        label: 'Ganhar massa muscular',
         value: 'gain_muscle',
       },
       {
         id: 'lose_fat',
-        label: '🔥 Perder gordura',
-        emoji: '🔥',
+        label: 'Perder gordura',
         value: 'lose_fat',
       },
       {
         id: 'improve_performance',
-        label: '⚡ Melhorar performance',
-        emoji: '⚡',
+        label: 'Melhorar performance',
         value: 'improve_performance',
       },
       {
         id: 'get_stronger',
-        label: '🏋️ Ficar mais forte',
-        emoji: '🏋️',
+        label: 'Ficar mais forte',
         value: 'get_stronger',
       },
     ],
@@ -154,27 +150,28 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       {
         id: 'no_results',
-        label: '😔 Não vejo resultados mesmo treinando',
-        emoji: '😔',
+        label: 'Não vejo resultados mesmo treinando',
         value: 'no_results',
       },
       {
         id: 'lack_motivation',
-        label: '😑 Falta motivação e constância',
-        emoji: '😑',
+        label: 'Falta motivação e constância',
         value: 'lack_motivation',
       },
       {
         id: 'no_plan',
-        label: '🤪 Me sinto perdido, sem plano claro',
-        emoji: '🤪',
+        label: 'Me sinto perdido, sem plano claro',
         value: 'no_plan',
       },
       {
         id: 'injuries',
-        label: '😰 Dores/lesões me impedem',
-        emoji: '😰',
+        label: 'Dores/lesões me impedem',
         value: 'injuries',
+      },
+      {
+        id: 'no_pain',
+        label: 'Nenhuma das anteriores',
+        value: 'no_pain',
       },
     ],
     progressPercent: 56,
@@ -188,20 +185,17 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       {
         id: 'know_well',
-        label: '😍 Sério? Quero aprender como!',
-        emoji: '😍',
+        label: 'Sim, conheço bem',
         value: 'know_well',
       },
       {
         id: 'know_little',
-        label: '🧐 Já ouvi falar, mas não sei como fazer',
-        emoji: '🧐',
+        label: 'Já ouvi falar, mas não sei como fazer',
         value: 'know_little',
       },
       {
         id: 'dont_know',
-        label: '🤓 Não sabia, mas faz sentido!',
-        emoji: '🤓',
+        label: 'Não conheço',
         value: 'dont_know',
       },
     ],
@@ -272,20 +266,17 @@ export const quizQuestions: QuizQuestion[] = [
     options: [
       {
         id: 'very_committed',
-        label: '🔥 Sim! Estou determinado(a)',
-        emoji: '🔥',
+        label: 'Sim! Estou determinado(a)',
         value: 'very_committed',
       },
       {
         id: 'somewhat_committed',
-        label: '😐 Talvez, depende do resultado',
-        emoji: '😐',
+        label: 'Talvez, depende do resultado',
         value: 'somewhat_committed',
       },
       {
         id: 'curious',
-        label: '🤔 Só estou curioso(a)',
-        emoji: '🤔',
+        label: 'Só estou curioso(a)',
         value: 'curious',
       },
     ],
