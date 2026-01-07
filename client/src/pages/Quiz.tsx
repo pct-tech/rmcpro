@@ -5,12 +5,15 @@ import { quizQuestions } from "@/lib/quizData";
 import { ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useLocation } from "wouter";
 import { cn } from "@/lib/utils";
+import LeadCaptureModal from "@/components/LeadCaptureModal";
 
 export default function Quiz() {
   const [, setLocation] = useLocation();
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string | string[]>>({});
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
+  const [showLeadModal, setShowLeadModal] = useState(false);
+  const [hasShownModal, setHasShownModal] = useState(false);
 
   const question = quizQuestions[currentQuestion];
   const progress = question.progressPercent;
@@ -25,6 +28,17 @@ export default function Quiz() {
       setSelectedOptions([]);
     }
   }, [currentQuestion, question.id, answers]);
+
+  // Mostrar modal na pergunta 5 (índice 4) se ainda não foi mostrado
+  useEffect(() => {
+    if (currentQuestion === 4 && !hasShownModal) {
+      const timer = setTimeout(() => {
+        setShowLeadModal(true);
+        setHasShownModal(true);
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [currentQuestion, hasShownModal]);
 
   const handleOptionSelect = (optionValue: string) => {
     if (question.type === 'binary' || question.type === 'visual') {
@@ -56,8 +70,20 @@ export default function Quiz() {
     }
   };
 
+  const handleLeadSubmit = (data: { name: string; email: string; whatsapp: string }) => {
+    // Salvar lead data no sessionStorage para usar na página de resultado
+    sessionStorage.setItem('leadData', JSON.stringify(data));
+    setShowLeadModal(false);
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <LeadCaptureModal
+        isOpen={showLeadModal}
+        onClose={() => setShowLeadModal(false)}
+        onSubmit={handleLeadSubmit}
+        questionNumber={currentQuestion + 1}
+      />
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="container py-6">
           <div className="space-y-4">
@@ -185,15 +211,18 @@ export default function Quiz() {
         </div>
       </main>
 
+      {/* Overlay quando modal está aberto */}
+      {showLeadModal && <div className="fixed inset-0 z-40" />}
+
       <footer className="border-t border-border bg-card/30 py-4">
         <div className="container">
           <div className="flex items-center justify-center gap-2">
-            {['diagnosis', 'objectives'].map((phase, idx) => {
+            {['diagnosis', 'objectives'].map((phase: string, idx: number) => {
               const isActive = question.phase === phase;
-              const isPast = ['diagnosis', 'objectives'].indexOf(question.phase) > idx;
+              const isPast = ['diagnosis', 'objectives'].indexOf(question.phase as string) > idx;
 
               return (
-                <div key={phase} className="flex items-center">
+                <div key={`${phase}-${idx}`} className="flex items-center">
                   <div className={cn(
                     "w-3 h-3 rounded-full transition-all duration-300",
                     isActive ? "bg-primary scale-125" :
