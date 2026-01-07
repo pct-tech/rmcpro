@@ -18,8 +18,8 @@ export interface QuizOption {
   value: string;
 }
 
-export type UserAnswers = {
-  [key: string]: string | string[];
+export interface UserAnswers {
+  [key: string]: string;
 }
 
 export interface QuizResult {
@@ -94,12 +94,6 @@ export const quizQuestions: QuizQuestion[] = [
         description: 'Significativamente acima do peso',
         value: 'obese',
       },
-      {
-        id: 'healthy_physique',
-        label: '✅ Tudo bem',
-        description: 'Estou satisfeito com meu físico',
-        value: 'healthy_physique',
-      },
     ],
     progressPercent: 22,
   },
@@ -148,12 +142,6 @@ export const quizQuestions: QuizQuestion[] = [
         emoji: '🏋️',
         value: 'get_stronger',
       },
-      {
-        id: 'optimize_results',
-        label: '✨ Otimizar resultados',
-        emoji: '✨',
-        value: 'optimize_results',
-      },
     ],
     progressPercent: 44,
   },
@@ -188,12 +176,6 @@ export const quizQuestions: QuizQuestion[] = [
         emoji: '😰',
         value: 'injuries',
       },
-      {
-        id: 'no_challenges',
-        label: '✅ Tudo bem, sem desafios específicos',
-        emoji: '✅',
-        value: 'no_challenges',
-      },
     ],
     progressPercent: 56,
   },
@@ -221,12 +203,6 @@ export const quizQuestions: QuizQuestion[] = [
         label: '🤓 Não sabia, mas faz sentido!',
         emoji: '🤓',
         value: 'dont_know',
-      },
-      {
-        id: 'not_interested',
-        label: '✅ Não me interessa no momento',
-        emoji: '✅',
-        value: 'not_interested',
       },
     ],
     progressPercent: 67,
@@ -256,12 +232,6 @@ export const quizQuestions: QuizQuestion[] = [
         description: 'Magro com definição muscular',
         value: 'lean',
       },
-      {
-        id: 'maintain_current',
-        label: '✅ Manter como estou',
-        description: 'Já estou satisfeito com meu corpo',
-        value: 'maintain_current',
-      },
     ],
     progressPercent: 78,
   },
@@ -289,12 +259,6 @@ export const quizQuestions: QuizQuestion[] = [
         label: 'Avançado',
         description: 'Treino há anos, mas sem resultados',
         value: 'advanced',
-      },
-      {
-        id: 'advanced_healthy',
-        label: 'Avançado & Saudável',
-        description: 'Treino há anos com bons resultados',
-        value: 'advanced_healthy',
       },
     ],
     progressPercent: 89,
@@ -381,27 +345,6 @@ export const transformations: Transformation[] = [
 ];
 
 export const profileResults: { [key: string]: QuizResult } = {
-  // Perfil para usuários saudáveis/avançados
-  advanced_healthy_optimize_results: {
-    profile: 'Atleta Avançado - Otimização de Resultados',
-    profileDescription:
-      'Você já está em excelente forma e treina há muito tempo. Seu objetivo agora é otimizar ainda mais seus resultados e alcançar o próximo nível de performance.',
-    mainChallenge:
-      'Você já domina o básico. Agora precisa de estratégias avançadas para continuar progredindo e evitar platôs.',
-    solution:
-      'O Protocolo RaonyPro Avançado foi desenhado para atletas que já têm base sólida e querem maximizar ganhos de força e performance.',
-    recommendations: [
-      'Treino avançado com periodização estratégica',
-      'Protocolo de progressão de 12 semanas',
-      'Estratégias de recuperação e prevenção de lesões',
-      'Nutrição otimizada para performance máxima',
-      'Acesso vitalício ao material',
-      'Atualizações gratuitas do protocolo',
-      'Suporte via comunidade exclusiva de atletas',
-      'Garantia de 7 dias ou seu dinheiro de volta',
-    ],
-    relevantTransformations: [transformations[3], transformations[0]],
-  },
   false_thin_gain_muscle: {
     profile: 'Falso Magro com Resistência Metabólica',
     profileDescription:
@@ -463,41 +406,8 @@ export const profileResults: { [key: string]: QuizResult } = {
 };
 
 export function getResultProfile(answers: UserAnswers): QuizResult {
-  // Detectar perfil avançado/saudável
-  const experience = answers.experience || 'beginner';
-  const challenge = answers.challenge || 'no_results';
-  const objective = answers.objective || 'gain_muscle';
   const physique = answers.physique || 'false_thin';
-
-  // Se o usuário é avançado e saudável (sem desafios específicos)
-  if (experience === 'advanced_healthy' && challenge === 'no_challenges') {
-    return profileResults['advanced_healthy_optimize_results'];
-  }
-
-  // Se o usuário selecionou "tudo bem" em desafios
-  if (challenge === 'no_challenges') {
-    return {
-      profile: 'Otimizador de Performance',
-      profileDescription:
-        'Você está em boas condições e busca otimizar ainda mais seus resultados. O Protocolo RaonyPro pode ajudar a levar seu treinamento para o próximo nível.',
-      mainChallenge:
-        'Você já tem uma base sólida. Agora precisa de estratégias avançadas para continuar evoluindo.',
-      solution:
-        'O Protocolo RaonyPro Otimização foi desenhado para pessoas que já estão bem e querem maximizar seus ganhos.',
-      recommendations: [
-        'Treino otimizado para progressão contínua',
-        'Protocolo de 12 semanas com foco em performance',
-        'Estratégias avançadas de periodização',
-        'Nutrição estratégica para máxima performance',
-        'Acesso vitalício ao material',
-        'Atualizações gratuitas do protocolo',
-        'Suporte via comunidade exclusiva',
-        'Garantia de 7 dias ou seu dinheiro de volta',
-      ],
-      relevantTransformations: transformations,
-    };
-  }
-
+  const objective = answers.objective || 'gain_muscle';
   const key = `${physique}_${objective}`;
 
   return (
