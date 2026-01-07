@@ -42,31 +42,39 @@
 }
 
 :root {
-  --primary: oklch(0.68 0.22 48);
+  /* Laranja vibrante - identidade RaonyPro */
+  --primary: oklch(0.65 0.25 50);
   --primary-foreground: oklch(0.98 0 0);
-  --background: oklch(0.10 0 0);
+  /* Preto absoluto */
+  --background: oklch(0.08 0 0);
   --foreground: oklch(0.98 0 0);
-  --card: oklch(0.15 0.01 0);
+  /* Cinza escuro para cards */
+  --card: oklch(0.12 0.01 0);
   --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.15 0.01 0);
+  --popover: oklch(0.12 0.01 0);
   --popover-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.25 0.08 45);
+  /* Laranja secundário mais suave */
+  --secondary: oklch(0.55 0.15 48);
   --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.20 0.01 0);
-  --muted-foreground: oklch(0.50 0.01 0);
-  --accent: oklch(0.68 0.22 48);
-  --accent-foreground: oklch(0.10 0 0);
+  /* Cinza para elementos mutados */
+  --muted: oklch(0.18 0.01 0);
+  --muted-foreground: oklch(0.55 0.01 0);
+  /* Laranja como accent */
+  --accent: oklch(0.65 0.25 50);
+  --accent-foreground: oklch(0.08 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.30 0.01 0);
-  --input: oklch(0.20 0.01 0);
-  --ring: oklch(0.68 0.22 48);
-  --chart-1: oklch(0.85 0.12 50);
-  --chart-2: oklch(0.75 0.18 48);
-  --chart-3: oklch(0.68 0.22 48);
-  --chart-4: oklch(0.55 0.18 45);
-  --chart-5: oklch(0.40 0.12 42);
-  --radius: 0.25rem;
+  /* Borders cinza escuro */
+  --border: oklch(0.25 0.01 0);
+  --input: oklch(0.18 0.01 0);
+  --ring: oklch(0.65 0.25 50);
+  /* Paleta de gráficos em tons de laranja */
+  --chart-1: oklch(0.80 0.18 52);
+  --chart-2: oklch(0.70 0.22 50);
+  --chart-3: oklch(0.65 0.25 50);
+  --chart-4: oklch(0.55 0.20 48);
+  --chart-5: oklch(0.45 0.15 46);
+  --radius: 0.5rem;
 }
 
 @layer base {

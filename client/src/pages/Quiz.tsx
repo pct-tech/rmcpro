@@ -13,7 +13,7 @@ export default function Quiz() {
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
 
   const question = quizQuestions[currentQuestion];
-  const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+  const progress = question.progressPercent;
   const isLastQuestion = currentQuestion === quizQuestions.length - 1;
   const canProceed = selectedOptions.length > 0;
 
@@ -27,10 +27,10 @@ export default function Quiz() {
   }, [currentQuestion, question.id, answers]);
 
   const handleOptionSelect = (optionValue: string) => {
-    if (question.type === 'single') {
+    if (question.type === 'binary' || question.type === 'visual') {
       setSelectedOptions([optionValue]);
     } else {
-      setSelectedOptions(prev => 
+      setSelectedOptions(prev =>
         prev.includes(optionValue)
           ? prev.filter(v => v !== optionValue)
           : [...prev, optionValue]
@@ -39,7 +39,7 @@ export default function Quiz() {
   };
 
   const handleNext = () => {
-    const answer = question.type === 'single' ? selectedOptions[0] : selectedOptions;
+    const answer = (question.type === 'binary' || question.type === 'visual') ? selectedOptions[0] : selectedOptions;
     setAnswers(prev => ({ ...prev, [question.id]: answer }));
 
     if (isLastQuestion) {
@@ -67,16 +67,14 @@ export default function Quiz() {
                   Pergunta {currentQuestion + 1} de {quizQuestions.length}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Fase: {question.phase === 'demographic' ? 'Perfil' : 
-                         question.phase === 'symptom' ? 'Sintomas' :
-                         question.phase === 'diagnosis' ? 'Diagnóstico' : 'Objetivos'}
+                  Fase: {question.phase === 'diagnosis' ? 'Diagnóstico' : 'Objetivos'}
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-2xl font-bold text-primary">{Math.round(progress)}%</p>
               </div>
             </div>
-            
+
             <Progress value={progress} className="h-2" />
           </div>
         </div>
@@ -89,6 +87,11 @@ export default function Quiz() {
               <h1 className="text-display text-3xl md:text-5xl leading-tight">
                 {question.question}
               </h1>
+              {question.subtitle && (
+                <p className="text-muted-foreground text-lg">
+                  {question.subtitle}
+                </p>
+              )}
               {question.type === 'multiple' && (
                 <p className="text-muted-foreground">
                   Selecione todas as opções que se aplicam
@@ -96,18 +99,22 @@ export default function Quiz() {
               )}
             </div>
 
-            <div className="space-y-4">
+            <div className={cn(
+              "space-y-4",
+              question.type === 'visual' && "grid grid-cols-1 md:grid-cols-2 gap-4"
+            )}>
               {question.options.map((option) => {
                 const isSelected = selectedOptions.includes(option.value);
-                
+
                 return (
                   <button
                     key={option.id}
                     onClick={() => handleOptionSelect(option.value)}
                     className={cn(
-                      "w-full text-left p-6 border-2 transition-all duration-300 relative group overflow-hidden",
-                      isSelected 
-                        ? "border-primary bg-primary/10 shadow-lg shadow-primary/20" 
+                      "text-left p-6 border-2 transition-all duration-300 relative group overflow-hidden",
+                      question.type === 'visual' ? "rounded-lg" : "",
+                      isSelected
+                        ? "border-primary bg-primary/10 shadow-lg shadow-primary/20"
                         : "border-border bg-card hover:border-primary/50 hover:bg-card/80"
                     )}
                   >
@@ -115,17 +122,17 @@ export default function Quiz() {
                       "absolute top-0 left-0 w-1 h-full bg-primary transition-all duration-300",
                       isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-50"
                     )} />
-                    
+
                     <div className="flex items-center gap-4 relative z-10">
-                      {option.icon && (
+                      {option.emoji && (
                         <div className={cn(
                           "text-3xl flex-shrink-0 transition-transform duration-300",
                           isSelected && "scale-110"
                         )}>
-                          {option.icon}
+                          {option.emoji}
                         </div>
                       )}
-                      
+
                       <div className="flex-1">
                         <p className={cn(
                           "text-lg font-semibold transition-colors",
@@ -133,8 +140,13 @@ export default function Quiz() {
                         )}>
                           {option.label}
                         </p>
+                        {option.description && (
+                          <p className="text-sm text-muted-foreground mt-1">
+                            {option.description}
+                          </p>
+                        )}
                       </div>
-                      
+
                       <div className={cn(
                         "flex-shrink-0 transition-all duration-300",
                         isSelected ? "opacity-100 scale-100" : "opacity-0 scale-50"
@@ -176,18 +188,18 @@ export default function Quiz() {
       <footer className="border-t border-border bg-card/30 py-4">
         <div className="container">
           <div className="flex items-center justify-center gap-2">
-            {['demographic', 'symptom', 'diagnosis', 'dream'].map((phase, idx) => {
+            {['diagnosis', 'objectives'].map((phase, idx) => {
               const isActive = question.phase === phase;
-              const isPast = ['demographic', 'symptom', 'diagnosis', 'dream'].indexOf(question.phase) > idx;
-              
+              const isPast = ['diagnosis', 'objectives'].indexOf(question.phase) > idx;
+
               return (
                 <div key={phase} className="flex items-center">
                   <div className={cn(
                     "w-3 h-3 rounded-full transition-all duration-300",
                     isActive ? "bg-primary scale-125" :
-                    isPast ? "bg-primary/50" : "bg-muted"
+                      isPast ? "bg-primary/50" : "bg-muted"
                   )} />
-                  {idx < 3 && (
+                  {idx < 1 && (
                     <div className={cn(
                       "w-8 h-0.5 mx-1",
                       isPast ? "bg-primary/50" : "bg-muted"

@@ -1,177 +1,443 @@
 export interface QuizQuestion {
   id: number;
-  phase: 'demographic' | 'symptom' | 'diagnosis' | 'dream';
+  phase: 'diagnosis' | 'objectives';
   question: string;
-  type: 'single' | 'multiple';
+  subtitle?: string;
+  type: 'binary' | 'multiple' | 'visual';
   options: QuizOption[];
+  progressPercent: number;
 }
 
 export interface QuizOption {
   id: string;
   label: string;
-  value: string;
+  emoji?: string;
   icon?: string;
+  image?: string;
+  description?: string;
+  value: string;
+}
+
+export interface UserAnswers {
+  [key: string]: string;
 }
 
 export interface QuizResult {
-  profileType: 'falso-magro' | 'resistente' | 'iniciante-perdido';
-  headline: string;
-  explanation: string;
+  profile: string;
+  profileDescription: string;
+  mainChallenge: string;
   solution: string;
-  testimonials: string[];
+  recommendations: string[];
+  relevantTransformations: Transformation[];
+}
+
+export interface Transformation {
+  id: string;
+  name: string;
+  age: string;
+  beforeImage: string;
+  afterImage: string;
+  beforeDescription: string;
+  afterDescription: string;
+  duration: string;
+  profile: string;
+  results: string[];
 }
 
 export const quizQuestions: QuizQuestion[] = [
   {
     id: 1,
-    phase: 'demographic',
-    question: 'Qual é o seu sexo biológico?',
-    type: 'single',
+    phase: 'diagnosis',
+    question: 'Qual é o seu sexo?',
+    subtitle: 'Escolha a opção abaixo.',
+    type: 'binary',
     options: [
-      { id: 'male', label: 'Masculino', value: 'male', icon: '♂' },
-      { id: 'female', label: 'Feminino', value: 'female', icon: '♀' }
-    ]
+      { id: 'male', label: 'Homem', value: 'male' },
+      { id: 'female', label: 'Mulher', value: 'female' },
+    ],
+    progressPercent: 11,
   },
   {
     id: 2,
-    phase: 'demographic',
-    question: 'Qual é a sua faixa etária?',
-    type: 'single',
+    phase: 'diagnosis',
+    question: 'Como é seu físico atualmente?',
+    subtitle: 'Selecione a opção que melhor descreve você.',
+    type: 'visual',
     options: [
-      { id: 'age-18-25', label: '18-25 anos', value: '18-25' },
-      { id: 'age-26-35', label: '26-35 anos', value: '26-35' },
-      { id: 'age-36-45', label: '36-45 anos', value: '36-45' },
-      { id: 'age-46-plus', label: '46+ anos', value: '46+' }
-    ]
+      {
+        id: 'very_thin',
+        label: 'Muito Magro',
+        description: 'Muito magro, dificuldade em ganhar peso',
+        value: 'very_thin',
+      },
+      {
+        id: 'thin',
+        label: 'Magro',
+        description: 'Magro, sem muita definição',
+        value: 'thin',
+      },
+      {
+        id: 'false_thin',
+        label: 'Falso Magro',
+        description: 'Magro na aparência, mas com gordura localizada',
+        value: 'false_thin',
+      },
+      {
+        id: 'overweight',
+        label: 'Sobrepeso',
+        description: 'Acima do peso, com gordura distribuída',
+        value: 'overweight',
+      },
+      {
+        id: 'obese',
+        label: 'Obeso',
+        description: 'Significativamente acima do peso',
+        value: 'obese',
+      },
+    ],
+    progressPercent: 22,
   },
   {
     id: 3,
-    phase: 'symptom',
-    question: 'Onde você sente mais dificuldade em ver resultados?',
+    phase: 'diagnosis',
+    question: 'Qual é a sua faixa etária?',
+    subtitle: 'Selecione uma das opções para continuar.',
     type: 'multiple',
     options: [
-      { id: 'belly', label: 'Barriga/Abdômen', value: 'belly' },
-      { id: 'arms', label: 'Braços finos', value: 'arms' },
-      { id: 'legs', label: 'Pernas/Coxas', value: 'legs' },
-      { id: 'chest', label: 'Peito/Tórax', value: 'chest' },
-      { id: 'energy', label: 'Falta de energia geral', value: 'energy' }
-    ]
+      { id: 'age_20_29', label: '20 - 29 Anos', value: 'age_20_29' },
+      { id: 'age_30_39', label: '30 - 39 Anos', value: 'age_30_39' },
+      { id: 'age_40_49', label: '40 - 49 Anos', value: 'age_40_49' },
+      { id: 'age_50_plus', label: '50 - 65+ Anos', value: 'age_50_plus' },
+    ],
+    progressPercent: 33,
   },
   {
     id: 4,
-    phase: 'diagnosis',
-    question: 'Você sente dores articulares após o treino?',
-    type: 'single',
+    phase: 'objectives',
+    question: 'Qual é o seu objetivo principal?',
+    subtitle: 'Escolha a opção abaixo.',
+    type: 'multiple',
     options: [
-      { id: 'pain-yes-frequent', label: 'Sim, frequentemente', value: 'frequent' },
-      { id: 'pain-yes-sometimes', label: 'Sim, às vezes', value: 'sometimes' },
-      { id: 'pain-rarely', label: 'Raramente', value: 'rarely' },
-      { id: 'pain-no', label: 'Não sinto dores', value: 'no' }
-    ]
+      {
+        id: 'gain_muscle',
+        label: '💪 Ganhar massa muscular',
+        emoji: '💪',
+        value: 'gain_muscle',
+      },
+      {
+        id: 'lose_fat',
+        label: '🔥 Perder gordura',
+        emoji: '🔥',
+        value: 'lose_fat',
+      },
+      {
+        id: 'improve_performance',
+        label: '⚡ Melhorar performance',
+        emoji: '⚡',
+        value: 'improve_performance',
+      },
+      {
+        id: 'get_stronger',
+        label: '🏋️ Ficar mais forte',
+        emoji: '🏋️',
+        value: 'get_stronger',
+      },
+    ],
+    progressPercent: 44,
   },
   {
     id: 5,
-    phase: 'diagnosis',
-    question: 'Como está sua energia durante o dia?',
-    type: 'single',
+    phase: 'objectives',
+    question: 'Qual é o seu maior desafio atualmente?',
+    subtitle: 'Selecione a opção que mais se aplica a você.',
+    type: 'multiple',
     options: [
-      { id: 'energy-crash', label: 'Sinto queda de energia à tarde (15h)', value: 'afternoon-crash' },
-      { id: 'energy-morning', label: 'Só tenho energia pela manhã', value: 'morning-only' },
-      { id: 'energy-consistent', label: 'Energia consistente o dia todo', value: 'consistent' },
-      { id: 'energy-low', label: 'Sempre cansado(a)', value: 'always-tired' }
-    ]
+      {
+        id: 'no_results',
+        label: '😔 Não vejo resultados mesmo treinando',
+        emoji: '😔',
+        value: 'no_results',
+      },
+      {
+        id: 'lack_motivation',
+        label: '😑 Falta motivação e constância',
+        emoji: '😑',
+        value: 'lack_motivation',
+      },
+      {
+        id: 'no_plan',
+        label: '🤪 Me sinto perdido, sem plano claro',
+        emoji: '🤪',
+        value: 'no_plan',
+      },
+      {
+        id: 'injuries',
+        label: '😰 Dores/lesões me impedem',
+        emoji: '😰',
+        value: 'injuries',
+      },
+    ],
+    progressPercent: 56,
   },
   {
     id: 6,
-    phase: 'diagnosis',
-    question: 'Qual é a sua experiência com treinos?',
-    type: 'single',
+    phase: 'objectives',
+    question: 'Você já ouviu falar em Protocolo RaonyPro?',
+    subtitle: 'Selecione uma das opções para continuar.',
+    type: 'multiple',
     options: [
-      { id: 'exp-never', label: 'Nunca treinei sério', value: 'beginner' },
-      { id: 'exp-inconsistent', label: 'Já tentei várias vezes, mas não consigo manter', value: 'inconsistent' },
-      { id: 'exp-regular', label: 'Treino há mais de 6 meses', value: 'regular' },
-      { id: 'exp-advanced', label: 'Treino há anos, mas sem resultados', value: 'plateau' }
-    ]
+      {
+        id: 'know_well',
+        label: '😍 Sério? Quero aprender como!',
+        emoji: '😍',
+        value: 'know_well',
+      },
+      {
+        id: 'know_little',
+        label: '🧐 Já ouvi falar, mas não sei como fazer',
+        emoji: '🧐',
+        value: 'know_little',
+      },
+      {
+        id: 'dont_know',
+        label: '🤓 Não sabia, mas faz sentido!',
+        emoji: '🤓',
+        value: 'dont_know',
+      },
+    ],
+    progressPercent: 67,
   },
   {
     id: 7,
-    phase: 'diagnosis',
-    question: 'Qual é o seu maior obstáculo?',
-    type: 'single',
+    phase: 'objectives',
+    question: 'Qual é o seu corpo ideal?',
+    subtitle: 'Selecione a opção que representa seu objetivo.',
+    type: 'visual',
     options: [
-      { id: 'obstacle-time', label: 'Falta de tempo', value: 'time' },
-      { id: 'obstacle-motivation', label: 'Falta de motivação/disciplina', value: 'motivation' },
-      { id: 'obstacle-results', label: 'Não vejo resultados mesmo treinando', value: 'no-results' },
-      { id: 'obstacle-pain', label: 'Dores/lesões me impedem', value: 'pain' }
-    ]
+      {
+        id: 'bodybuilder',
+        label: 'Musculoso',
+        description: 'Muito musculoso e definido',
+        value: 'bodybuilder',
+      },
+      {
+        id: 'athlete',
+        label: 'Atleta',
+        description: 'Atlético, funcional e natural',
+        value: 'athlete',
+      },
+      {
+        id: 'lean',
+        label: 'Magro Definido',
+        description: 'Magro com definição muscular',
+        value: 'lean',
+      },
+    ],
+    progressPercent: 78,
   },
   {
     id: 8,
-    phase: 'dream',
-    question: 'Em 12 semanas, o que te deixaria mais feliz?',
-    type: 'single',
+    phase: 'objectives',
+    question: 'Qual é o seu nível de experiência com treinos?',
+    subtitle: 'Selecione uma das opções.',
+    type: 'multiple',
     options: [
-      { id: 'goal-lose', label: 'Perder 5-10kg de gordura', value: 'fat-loss' },
-      { id: 'goal-abs', label: 'Definir abdômen visível', value: 'abs-definition' },
-      { id: 'goal-muscle', label: 'Ganhar massa muscular nos braços/peito', value: 'muscle-gain' },
-      { id: 'goal-athletic', label: 'Corpo atlético e funcional', value: 'athletic' }
-    ]
-  }
+      {
+        id: 'beginner',
+        label: 'Iniciante',
+        description: 'Nunca treinei sério',
+        value: 'beginner',
+      },
+      {
+        id: 'intermediate',
+        label: 'Intermediário',
+        description: 'Treino há alguns meses',
+        value: 'intermediate',
+      },
+      {
+        id: 'advanced',
+        label: 'Avançado',
+        description: 'Treino há anos, mas sem resultados',
+        value: 'advanced',
+      },
+    ],
+    progressPercent: 89,
+  },
+  {
+    id: 9,
+    phase: 'objectives',
+    question: 'Você está realmente comprometido em mudar?',
+    subtitle: 'Escolha a opção que melhor descreve seu momento.',
+    type: 'multiple',
+    options: [
+      {
+        id: 'very_committed',
+        label: '🔥 Sim! Estou determinado(a)',
+        emoji: '🔥',
+        value: 'very_committed',
+      },
+      {
+        id: 'somewhat_committed',
+        label: '😐 Talvez, depende do resultado',
+        emoji: '😐',
+        value: 'somewhat_committed',
+      },
+      {
+        id: 'curious',
+        label: '🤔 Só estou curioso(a)',
+        emoji: '🤔',
+        value: 'curious',
+      },
+    ],
+    progressPercent: 100,
+  },
 ];
 
-export function calculateResult(answers: Record<number, string | string[]>): QuizResult {
-  const symptoms = answers[3] as string[];
-  const hasBellyIssue = symptoms?.includes('belly');
-  const hasArmIssue = symptoms?.includes('arms');
-  const hasEnergyIssue = symptoms?.includes('energy');
-  const painLevel = answers[4] as string;
-  const hasJointPain = painLevel === 'frequent' || painLevel === 'sometimes';
-  const energyPattern = answers[5] as string;
-  const hasMetabolicIssue = energyPattern === 'afternoon-crash' || energyPattern === 'always-tired';
-  const experience = answers[6] as string;
-  const isExperiencedButStuck = experience === 'plateau' || experience === 'regular';
-  const obstacle = answers[7] as string;
-  const hasNoResults = obstacle === 'no-results';
+export const transformations: Transformation[] = [
+  {
+    id: 'william_1',
+    name: 'William',
+    age: '32 anos',
+    beforeImage: '/images/transformation-william-before.jpg',
+    afterImage: '/images/transformation-william-after.jpg',
+    beforeDescription: 'Falso magro, com gordura localizada na barriga',
+    afterDescription: 'Definido, com massa muscular e metabolismo acelerado',
+    duration: '12 semanas',
+    profile: 'false_thin',
+    results: ['Perdeu 8kg de gordura', 'Ganhou 4kg de massa muscular', 'Energia aumentou 300%'],
+  },
+  {
+    id: 'morgana_1',
+    name: 'Morgana',
+    age: '28 anos',
+    beforeImage: '/images/transformation-morgana-before.jpg',
+    afterImage: '/images/transformation-morgana-after.jpg',
+    beforeDescription: 'Sobrepeso, com dificuldade em emagrecer',
+    afterDescription: 'Definida, autoconfiante e empoderada',
+    duration: '16 semanas',
+    profile: 'overweight',
+    results: ['Perdeu 12kg', 'Autoestima recuperada', 'Hábitos saudáveis consolidados'],
+  },
+  {
+    id: 'carlos_1',
+    name: 'Carlos',
+    age: '45 anos',
+    beforeImage: '/images/transformation-carlos-before.jpg',
+    afterImage: '/images/transformation-carlos-after.jpg',
+    beforeDescription: 'Sedentário, com pouca energia durante o dia',
+    afterDescription: 'Ativo, com energia renovada e disposição',
+    duration: '8 semanas',
+    profile: 'overweight',
+    results: ['Recuperou energia', 'Melhorou qualidade de sono', 'Voltou a se sentir jovem'],
+  },
+  {
+    id: 'ana_1',
+    name: 'Ana',
+    age: '35 anos',
+    beforeImage: '/images/transformation-ana-before.jpg',
+    afterImage: '/images/transformation-ana-after.jpg',
+    beforeDescription: 'Magra mas sem definição, fraca',
+    afterDescription: 'Forte, definida e confiante',
+    duration: '12 semanas',
+    profile: 'thin',
+    results: ['Ganhou 3kg de massa muscular', 'Ficou muito mais forte', 'Confiança aumentou'],
+  },
+];
 
-  if (hasBellyIssue && hasArmIssue && hasMetabolicIssue) {
-    return {
-      profileType: 'falso-magro',
-      headline: 'Seu Perfil: Falso Magro com Resistência Metabólica',
-      explanation: 'Baseado nas suas respostas, você tem dificuldade em ganhar massa nos braços, mas acumula gordura na barriga. Isso acontece porque treinos genéricos de academia aumentam seu cortisol. Você não precisa de mais cardio, você precisa de Tensão Mecânica Controlada.',
-      solution: 'Para o seu perfil (Falso Magro), o Protocolo ideal é o RaonyPro Hipertrofia Tensional. Ele foi desenhado para proteger suas articulações (que você citou que doem) e focar 100% em densidade muscular.',
-      testimonials: ['transformation-1.webp', 'transformation-2.webp']
-    };
-  }
+export const profileResults: { [key: string]: QuizResult } = {
+  false_thin_gain_muscle: {
+    profile: 'Falso Magro com Resistência Metabólica',
+    profileDescription:
+      'Você tem dificuldade em ganhar massa muscular nos braços, mas acumula gordura na barriga. Isso acontece porque treinos genéricos aumentam seu cortisol.',
+    mainChallenge:
+      'Seu metabolismo está desregulado. Você não precisa de mais cardio, você precisa de Tensão Mecânica Controlada.',
+    solution:
+      'O Protocolo RaonyPro Hipertrofia Tensional foi desenhado para proteger suas articulações e focar 100% em densidade muscular.',
+    recommendations: [
+      'Treino personalizado para seu arquétipo metabólico',
+      'Protocolo de progressão de 12 semanas',
+      'Estratégias de prevenção de lesões',
+      'Guia de nutrição adaptado ao seu perfil',
+      'Acesso vitalício ao material',
+      'Atualizações gratuitas do protocolo',
+      'Suporte via comunidade exclusiva',
+      'Garantia de 7 dias ou seu dinheiro de volta',
+    ],
+    relevantTransformations: [transformations[0], transformations[3]],
+  },
+  overweight_lose_fat: {
+    profile: 'Sobrepeso com Metabolismo Lento',
+    profileDescription:
+      'Você carrega peso extra e seu metabolismo está desacelerado. A boa notícia é que com o protocolo certo, você pode transformar seu corpo em 12 semanas.',
+    mainChallenge:
+      'Seu corpo está em modo de economia de energia. Você precisa reativar seu metabolismo com treinos inteligentes.',
+    solution:
+      'O Protocolo RaonyPro Metabolismo Acelerado foi desenhado para queimar gordura e acelerar seu metabolismo de forma segura.',
+    recommendations: [
+      'Treino personalizado para ativar metabolismo',
+      'Protocolo de 12 semanas com progressão garantida',
+      'Nutrição estratégica para queimar gordura',
+      'Exercícios que preservam massa muscular',
+      'Acesso a comunidade de suporte',
+      'Atualizações gratuitas',
+      'Garantia de resultados ou dinheiro de volta',
+    ],
+    relevantTransformations: [transformations[1], transformations[2]],
+  },
+  thin_gain_muscle: {
+    profile: 'Magro com Dificuldade de Ganho Muscular',
+    profileDescription:
+      'Você é naturalmente magro e tem dificuldade em ganhar massa muscular. Seu corpo precisa de um estímulo muito específico para crescer.',
+    mainChallenge:
+      'Você precisa de mais volume de treino e nutrição estratégica. Treinos genéricos não funcionam para seu tipo de corpo.',
+    solution:
+      'O Protocolo RaonyPro Ganho Muscular foi desenhado especificamente para ectomorfos que querem ficar grandes e fortes.',
+    recommendations: [
+      'Treino de hipertrofia otimizado para ectomorfos',
+      'Protocolo de progressão de 12 semanas',
+      'Guia de nutrição com cálculo de calorias',
+      'Suplementação estratégica',
+      'Acesso vitalício ao material',
+      'Comunidade exclusiva de suporte',
+      'Garantia de 7 dias ou seu dinheiro de volta',
+    ],
+    relevantTransformations: [transformations[3], transformations[0]],
+  },
+};
 
-  if (isExperiencedButStuck && hasNoResults && hasJointPain) {
-    return {
-      profileType: 'resistente',
-      headline: 'Seu Perfil: Resistente aos Treinos Tradicionais',
-      explanation: 'Você já treina há tempo, mas seu corpo parou de responder. Isso acontece porque você está sobrecarregando as mesmas articulações sem variar o estímulo. Seu sistema nervoso se adaptou e agora você só acumula fadiga, não músculo.',
-      solution: 'O Protocolo RaonyPro Periodização Inteligente foi criado exatamente para quebrar esse platô. Ele usa variação de estímulos e recuperação estratégica para reativar o crescimento muscular.',
-      testimonials: ['transformation-2.webp', 'transformation-3.webp']
-    };
-  }
+export function getResultProfile(answers: UserAnswers): QuizResult {
+  const physique = answers.physique || 'false_thin';
+  const objective = answers.objective || 'gain_muscle';
+  const key = `${physique}_${objective}`;
 
-  return {
-    profileType: 'iniciante-perdido',
-    headline: 'Seu Perfil: Iniciante com Potencial Inexplorado',
-    explanation: 'Você ainda não encontrou o método certo para o seu corpo. A boa notícia? Seu corpo está pronto para responder rapidamente quando receber o estímulo correto. O problema não é você, é o método genérico que tentou usar.',
-    solution: 'O Protocolo RaonyPro Base Sólida foi desenvolvido para iniciantes que querem resultados rápidos sem perder tempo com treinos ineficientes. Ele constrói força, músculo e confiança desde a primeira semana.',
-    testimonials: ['transformation-1.webp', 'transformation-3.webp']
-  };
+  return (
+    profileResults[key] || {
+      profile: 'Atleta Híbrido Personalizado',
+      profileDescription: 'Baseado em suas respostas, você é um candidato perfeito para o Protocolo RaonyPro.',
+      mainChallenge: 'Você precisa de um plano estruturado e personalizado.',
+      solution: 'O Protocolo RaonyPro foi desenhado para transformar seu corpo em 12 semanas.',
+      recommendations: [
+        'Treino personalizado',
+        'Protocolo de 12 semanas',
+        'Nutrição estratégica',
+        'Suporte comunitário',
+        'Garantia de 7 dias',
+      ],
+      relevantTransformations: transformations,
+    }
+  );
 }
 
 export const loadingMessages = [
-  'Analisando sua biometria...',
-  'Comparando com base de dados de 2.000 alunos...',
+  'Analisando seu perfil metabólico...',
+  'Comparando com base de dados de 2.000+ alunos...',
   'Calculando estratégia de prevenção de lesão...',
-  'Gerando Protocolo Personalizado...'
+  'Gerando Protocolo Personalizado...',
 ];
 
 export const offerData = {
   consultoriaPresencial: 'R$ 350,00/mês',
   consultoriaOnline: 'R$ 150,00/mês',
   protocoloRaonyPro: 'R$ 67,90',
-  paymentType: 'pagamento único'
+  paymentType: 'pagamento único',
 };
